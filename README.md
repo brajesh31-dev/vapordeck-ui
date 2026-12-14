@@ -4,6 +4,9 @@
     <img src="./docs/assets/vapordeck-dark.svg" width="100%" alt="VaporDeck UI: seven vaporwave browser controls by Brajesh Kumar">
   </picture>
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-A35280?style=flat-square)](https://brajesh31-dev.github.io/vapordeck-ui/gallery/) [![Release v1.0.0](https://img.shields.io/badge/Release%20v1.0.0-34304D?style=flat-square&logo=github)](https://github.com/brajesh31-dev/vapordeck-ui/releases/tag/v1.0.0) [![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-33445B?style=flat-square&logo=github)](https://github.com/brajesh31-dev/vapordeck-ui/pkgs/npm/vapordeck-ui) [![Original code: MIT](https://img.shields.io/badge/Original%20code%3A%20MIT-46554E?style=flat-square)](LICENSE)
+
+
 # VaporDeck UI
 
 Seven standalone Web Components that turn familiar controls into objects from a vaporwave desktop.
