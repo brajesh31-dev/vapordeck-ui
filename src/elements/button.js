@@ -30,6 +30,7 @@ class VpWinCascadeBtn extends Base {
     this.realitySpr = new Spring(bus.state.vapordeck ? 0 : 1, 180, 19);
     this.hover = 0;
     this.down = false;
+    this._chargeStarted = 0;
     this.charge = 0;       // 0..1 hold-to-charge 4D hypercube energy!
     this._lastChargeStep = 0;
     this.alertFlash = 0;   // sympathetic warning pulse when HELIOS enters error!
@@ -41,6 +42,7 @@ class VpWinCascadeBtn extends Base {
 
     const onDown = () => {
       this.down = true;
+      this._chargeStarted = performance.now();
       this.charge = 0;
       this._lastChargeStep = 0;
       this.press.to = 1;
@@ -49,7 +51,7 @@ class VpWinCascadeBtn extends Base {
     };
     const onUp = (fire) => {
       if (!this.down) return;
-      const ch = this.charge;
+      const ch = this.holdCharge();
       this.down = false;
       this.charge = 0;
       this.press.to = 0;
@@ -61,6 +63,9 @@ class VpWinCascadeBtn extends Base {
     this.btn.addEventListener('pointerleave', () => { this.hover = 0; if (this.down) onUp(false); this.dirty = true; start(); });
     this.btn.addEventListener('pointerdown', (e) => { this.btn.setPointerCapture(e.pointerId); onDown(); });
     this.btn.addEventListener('pointerup', () => onUp(true));
+    this.btn.addEventListener('pointercancel', () => onUp(false));
+    this.btn.addEventListener('lostpointercapture', () => onUp(false));
+    this.btn.addEventListener('blur', () => onUp(false));
     this.btn.addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!this.down) onDown(); }
     });
@@ -135,17 +140,22 @@ class VpWinCascadeBtn extends Base {
     if (this.particles.length > 16) this.particles.splice(0, this.particles.length - 16);
     this.dirty = true; start();
   }
+  holdCharge() {
+    return clamp((performance.now() - this._chargeStarted) * 0.00096, 0, 1);
+  }
   // One-click deterministic Charge Demo (holds 4D hypercube for 0.9s -> unleashes MEGA-CASCADE!)
   triggerChargeDemo() {
     this.down = true;
+    this._chargeStarted = performance.now();
+    const started = this._chargeStarted;
     this.charge = 0;
     this._lastChargeStep = 0;
     this.press.to = 1;
     SND?.keycapDown();
     start();
     VaporDeck.later(920, () => {
-      if (!this.down) return;
-      const ch = Math.max(0.92, this.charge);
+      if (!this.down || this._chargeStarted !== started) return;
+      const ch = Math.max(0.92, this.holdCharge());
       this.down = false;
       this.charge = 0;
       this.press.to = 0;
@@ -188,7 +198,7 @@ class VpWinCascadeBtn extends Base {
 
     // Hold-to-charge 4D hypercube energy buildup!
     if (this.down) {
-      this.charge = clamp(this.charge + dt * 0.96, 0, 1);
+      this.charge = this.holdCharge();
       const step = Math.floor(this.charge * 5);
       if (step > this._lastChargeStep && step <= 5) {
         this._lastChargeStep = step;

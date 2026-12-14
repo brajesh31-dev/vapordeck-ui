@@ -24,7 +24,7 @@ await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, devi
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 await send('Page.enable'); await send('Page.navigate', { url: URL_ }); await sleep(2500);
 const E = (tag) => `document.querySelector('${tag}')`;
-const touch = (type, x, y) => send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+const touch = (type, x, y) => send('Input.dispatchTouchEvent', { type, touchPoints: (type === 'touchEnd' || type === 'touchCancel') ? [] : [{ x, y }] });
 const tap = async (x, y) => { await touch('touchStart', x, y); await sleep(70); await touch('touchEnd', x, y); };
 const hold = async (x, y, ms) => { await touch('touchStart', x, y); await sleep(ms); await touch('touchEnd', x, y); };
 const drag = async (pts, gap = 30) => { await touch('touchStart', ...pts[0]); for (const p of pts.slice(1)) { await touch('touchMove', ...p); await sleep(gap); } await sleep(gap); await touch('touchEnd', ...pts[pts.length - 1]); };
@@ -86,6 +86,9 @@ check('all seven defined and drawn', (await ev(`['vapordeck-cd-dial', 'vapordeck
   await ev(`window.__mega = null; ${E('vapordeck-cascade-button')}.addEventListener('action', (e) => { __mega = e.detail.mega; }, { once: true })`);
   await sleep(1600); await hold(x, y, 1500); await sleep(400);
   check('button: holding charges it and fires a mega cascade', (await fired('vapordeck-cascade-button charge')) > 0 && (await ev('__mega')) === true, await ev('__mega'));
+  const beforeCancel = await fired('vapordeck-cascade-button action');
+  await touch('touchStart', x, y); await sleep(150); await touch('touchCancel', x, y);
+  check('button: canceled touch clears the hold without action', (await fired('vapordeck-cascade-button action')) === beforeCancel && await val('vapordeck-cascade-button', 'down') === false);
 }
 { // CRT tabs: tap the third monitor, then ArrowLeft
   const [x, y] = await ev(`(() => { const el = ${E('vapordeck-crt-tabs')}; el.scrollIntoView({ block: 'center' }); const r = el.rigs[2].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 0.45]; })()`);
