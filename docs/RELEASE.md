@@ -1,8 +1,15 @@
 # Release process and status
 
-The first proposed stable version is **1.0.0**. The maintainer confirmed asset redistribution rights and selected MIT for the original code; preserve [separate asset notices](../NOTICE.md).
+[VaporDeck UI v1.0.0](https://github.com/brajesh31-dev/vapordeck-ui/releases/tag/v1.0.0) is the first stable GitHub release. The maintainer confirmed redistribution rights for the included assets and selected MIT for the original code; preserve the [separate asset notices](../NOTICE.md).
 
-GitHub Pages is the [live preview](https://brajesh31-dev.github.io/vapordeck-ui/gallery/). Review the [Pages workflow](../.github/workflows/pages.yml) and its runs separately from the [GitHub Releases list](https://github.com/brajesh31-dev/vapordeck-ui/releases). A successful Pages job does not establish a package or tagged release.
+| Channel | What to use |
+| --- | --- |
+| GitHub Pages | [Live gallery](https://brajesh31-dev.github.io/vapordeck-ui/gallery/) tracks `main`; it is not a version-pinned release artifact. |
+| GitHub Release | Use the [v1.0.0 downloads](https://github.com/brajesh31-dev/vapordeck-ui/releases/tag/v1.0.0) and check files against `SHA256SUMS`. |
+| Local tarball | Install the downloaded unscoped archive with `npm install ./vapordeck-ui-1.0.0.tgz`; installing a local archive does not contact the public npm registry for this package. |
+| GitHub Packages | [`@brajesh31-dev/vapordeck-ui@1.0.0`](https://github.com/brajesh31-dev/vapordeck-ui/pkgs/npm/vapordeck-ui) is published. Configure the scope for `npm.pkg.github.com` and authenticate as required. |
+| GitHub-backed CDN | [Toggle script pinned to v1.0.0](https://cdn.jsdelivr.net/gh/brajesh31-dev/vapordeck-ui@v1.0.0/toggle/toggle.js). |
+| Public npm and shadcn | The unscoped npmjs.com package and a hosted shadcn file registry are not currently available. Use a release archive or the standalone scripts instead. |
 
 Before tagging a stable version:
 
