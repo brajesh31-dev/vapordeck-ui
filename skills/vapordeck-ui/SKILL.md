@@ -56,6 +56,9 @@ A control that runs without errors has told you nothing about how it moves. Stop
 node look.mjs http://localhost:8000/cd-dial/ vapordeck-cd-dial out.png "0:el.togglePlay(); 0.4:el.selectTrack(2)" "0,0.2,0.4,0.6,1,1.6"
 ```
 
+The helper accepts the documented capture actions (`togglePlay`, `selectTrack`, `setPlaying`, `scratchPulse`, and `click`). It does not evaluate arbitrary JavaScript.
+
+
 Read the sheet for: the part never sliding as a flat picture, the detent and overshoot, nothing cut off at the canvas edge, text that reads, and the reality look (`VaporDeck.bus.emit('reality', { vapordeck: false })`).
 
 ## 5. Wire it in

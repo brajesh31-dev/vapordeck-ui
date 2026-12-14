@@ -1,37 +1,71 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/vapordeck-light.svg">
+    <img src="./docs/assets/vapordeck-dark.svg" width="100%" alt="VaporDeck UI: seven vaporwave browser controls by Brajesh Kumar">
+  </picture>
+
 # VaporDeck UI
 
-[Open the gallery](https://brajesh31-dev.github.io/vapordeck-ui/) · [Brajesh Kumar](https://github.com/brajesh31-dev) · [Source](https://github.com/brajesh31-dev/vapordeck-ui)
+Seven standalone Web Components that turn familiar controls into objects from a vaporwave desktop.
 
-![VaporDeck UI gallery with a CD dial, equalizer and pool slider](gallery/title.jpg)
+[**Open the gallery**](https://brajesh31-dev.github.io/vapordeck-ui/gallery/) · [**Try a control**](#quick-start) · [**Read the docs**](docs/README.md) · [**Release status**](docs/RELEASE.md)
 
-Seven standalone web components share a clock, sound engine and event bus. Each script includes its artwork and fonts. The CD dial can also play the five tracks in [audio](audio/).
+</div>
 
-## Try a control
+![The VaporDeck gallery with a CD dial, equalizer and pool slider](gallery/title.jpg)
 
-Copy [toggle.js](toggle/toggle.js) beside your HTML file and add this markup.
+## What’s on the deck?
+
+| Component | Custom element | Interaction |
+| --- | --- | --- |
+| [CD-ROM jukebox](cd-dial/README.md) | `vapordeck-cd-dial` | Turn a holographic disc to switch tracks; click its center to play or pause. |
+| [Equalizer](eq/README.md) | `vapordeck-eq` | Shape the jukebox’s sound while water reacts to the music. |
+| [Pool slider](slider/README.md) | `vapordeck-pool-slider` | Drag to set a value and send a wave down the pool. |
+| [Toggle](toggle/README.md) | `vapordeck-toggle` | Flip a desktop switch between two states. |
+| [Cascade button](button/README.md) | `vapordeck-cascade-button` | Press a control styled like a retro error dialog. |
+| [CRT tabs](tabs/README.md) | `vapordeck-crt-tabs` | Switch between displays on a row of miniature monitors. |
+| [Agent status](agent-status/README.md) | `vapordeck-statue` | Show agent states with a rotating, animated WebGL bust. |
+
+The standalone scripts carry their artwork and fonts. Components on one page share an animation clock, spring physics, and a Web Audio engine. The jukebox generates beats in the browser by default; a `tracks` folder is optional.
+
+## Quick start
+
+Copy [`toggle/toggle.js`](toggle/toggle.js) beside your HTML file. No package manager or bundler is needed for this example.
 
 ```html
-<script src="./toggle.js"></script>
+<script src="./toggle.js" defer></script>
 <vapordeck-toggle checked></vapordeck-toggle>
 ```
 
-Read the component guides for the [CD dial](cd-dial/README.md), [equalizer](eq/README.md), [pool slider](slider/README.md), [toggle](toggle/README.md), [cascade button](button/README.md), [CRT tabs](tabs/README.md) and [agent status](agent-status/README.md).
+Each component’s guide lists the events, attributes, keys, and dimensions it supports. See [installation](docs/INSTALLATION.md) for the gallery and jukebox setups.
 
-## Develop locally
+## Develop and verify
 
-Use Node.js 24.2 or later. Run `python -m http.server 8000` in the repository root and open [the local gallery](http://localhost:8000/gallery/). Set `CHROME` to your Chrome executable if Chromium is unavailable on PATH.
-
-Edit `core.js`, `src/` and `tools/spec.mjs` for component changes. With the server running, use a second terminal to rebuild and test.
+Use Node.js 24.2 or newer, Python 3, and Chrome or Chromium. Start a local server from the repository root:
 
 ```sh
-node tools/build.mjs
-node tools/docs.mjs
-node tools/test.mjs
-node tools/shot.mjs
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-The last command refreshes the gallery preview. See the [skill](skills/vapordeck-ui/SKILL.md) for a starter component and the [design notes](making-of/README.md) for the artwork process.
+Open [the local gallery](http://localhost:8000/gallery/). In another terminal:
 
-## GitHub Pages
+```sh
+node tools/build.mjs --check
+node tools/docs.mjs --check
+node tools/test.mjs
+```
 
-Select **GitHub Actions** under **Settings → Pages → Build and deployment**. The [Pages workflow](.github/workflows/pages.yml) checks generated files and publishes on pushes to `main` or manual dispatch. Commit the generated files with the source changes.
+Set `CHROME` if the browser executable is not on PATH. Edit [`core.js`](core.js), [`src/`](src/), and [`tools/spec.mjs`](tools/spec.mjs), then regenerate with [the development guide](docs/DEVELOPMENT.md). Run `node tools/shot.mjs` only when refreshing the gallery image.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md): shared clock, sound, and generated standalone scripts.
+- [Accessibility and compatibility](docs/ACCESSIBILITY.md): keyboard, motion, graphics, and verification limits.
+- [Releases](docs/RELEASE.md): what is live and what still needs verification.
+- [Asset notices](NOTICE.md): embedded fonts, artwork, and optional audio.
+- [Making of](making-of/README.md) and [agent skill](skills/vapordeck-ui/SKILL.md): design notes and the component workflow.
+- [Contribute](CONTRIBUTING.md), [get support](SUPPORT.md), or [report a security concern](SECURITY.md).
+
+Original code: [MIT](LICENSE). Fonts, artwork, and optional audio are covered separately in [asset notices](NOTICE.md).
+
+Maintained by [Brajesh Kumar](https://github.com/brajesh31-dev). Part of the [Brajesh31 developer portfolio](https://brajesh31.com/).

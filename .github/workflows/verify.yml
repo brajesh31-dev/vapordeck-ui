@@ -1,0 +1,49 @@
+name: VaporDeck verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm test
+      - run: node --check skills/vapordeck-ui/look.mjs
+      - name: Validate package export paths
+        run: |
+          node --input-type=module -e 'import {existsSync} from "node:fs"; import p from "./package.json" with {type:"json"}; for (const target of Object.values(p.exports)) if (!existsSync(target)) throw Error(target);'
+      - name: Install Chromium test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/vd-browser"
+          "$RUNNER_TEMP/vd-browser/bin/pip" install playwright==1.66.0
+          if test -s /etc/apt/sources.list.d/ubuntu.sources; then
+            conf=/etc/apt/apt.conf.d/99vapordeck-browser
+            printf '%s\n' 'Dir::Etc::sourcelist "sources.list.d/ubuntu.sources";' 'Dir::Etc::sourceparts "-";' | sudo tee "$conf" >/dev/null
+            trap 'sudo rm -f -- "$conf"' EXIT
+          fi
+          "$RUNNER_TEMP/vd-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Verify gallery interaction in Chromium
+        run: |
+          VD_BROWSER="$("$RUNNER_TEMP/vd-browser/bin/python" -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          export VD_BROWSER
+          cat > "$RUNNER_TEMP/vd-chrome" <<'SH'
+          #!/usr/bin/env sh
+          exec "$VD_BROWSER" --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader --enable-unsafe-swiftshader "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/vd-chrome"
+          python3 -m http.server 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/vd-http.log" 2>&1 &
+          trap 'kill $!' EXIT
+          for attempt in {1..20}; do curl --silent --fail http://127.0.0.1:8000/gallery/ >/dev/null && break; sleep 1; done
+          CHROME="$RUNNER_TEMP/vd-chrome" npm run test:browser -- http://127.0.0.1:8000/gallery/

@@ -1,0 +1,76 @@
+{
+  "name": "vapordeck-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seven vaporwave Web Components by Brajesh Kumar, powered by Canvas, WebGL, spring physics, and Web Audio.",
+  "type": "module",
+  "sideEffects": true,
+  "main": "./vapordeck-ui.js",
+  "exports": {
+    ".": "./vapordeck-ui.js",
+    "./cd-dial": "./cd-dial/cd-dial.js",
+    "./eq": "./eq/eq.js",
+    "./slider": "./slider/slider.js",
+    "./toggle": "./toggle/toggle.js",
+    "./button": "./button/button.js",
+    "./tabs": "./tabs/tabs.js",
+    "./agent-status": "./agent-status/agent-status.js",
+    "./registry.json": "./registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "vapordeck-ui.js",
+    "core.js",
+    "cd-dial",
+    "eq",
+    "slider",
+    "toggle",
+    "button",
+    "tabs",
+    "agent-status",
+    "gallery",
+    "art",
+    "audio",
+    "fonts",
+    "docs",
+    "making-of",
+    "skills",
+    "index.html",
+    "llms.txt",
+    "registry.json",
+    "NOTICE.md",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/vapordeck-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/vapordeck-ui/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/vapordeck-ui/issues"
+  },
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "keywords": [
+    "vaporwave",
+    "web-components",
+    "custom-elements",
+    "canvas",
+    "webgl",
+    "web-audio",
+    "brajesh31-dev"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs && node tools/docs.mjs",
+    "test": "node tools/build.mjs --check && node tools/docs.mjs --check",
+    "test:browser": "node tools/test.mjs"
+  },
+  "license": "MIT"
+}
