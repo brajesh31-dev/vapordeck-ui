@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" role="img" aria-labelledby="title desc">
+<title id="title">VaporDeck signal route</title><desc id="desc">A retro panel depicts gesture, clock and spring, control output, and optional audio as distinct paths.</desc>
+<defs><linearGradient id="wash"><stop stop-color="#2b2041"/><stop offset="1" stop-color="#133f52"/></linearGradient></defs>
+<rect width="1000" height="230" rx="14" fill="url(#wash)"/><path d="M25 205V24H975V205Z" fill="none" stroke="#cba6d4"/>
+<text x="48" y="56" fill="#f0daee" font-family="monospace" font-size="16" letter-spacing="3">VAPORDECK / SIGNAL ROUTE</text>
+<path d="M125 115H857M630 115v47h225" stroke="#8ce9dc" stroke-width="4" fill="none"/>
+<g fill="#221a36" stroke="#f4b5d5" stroke-width="3"><circle cx="125" cy="115" r="20"/><circle cx="390" cy="115" r="20"/><circle cx="630" cy="115" r="20"/><circle cx="857" cy="115" r="20"/><circle cx="857" cy="162" r="13"/></g>
+<g fill="#ffe3f3" font-family="monospace" font-size="14" text-anchor="middle"><text x="125" y="151">GESTURE</text><text x="390" y="151">SPRING</text><text x="630" y="151">STATE</text><text x="857" y="79">DRAW + EVENT</text><text x="857" y="195">OPTIONAL AUDIO</text></g>
+</svg>
