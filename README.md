@@ -17,6 +17,14 @@ Seven standalone Web Components that turn familiar controls into objects from a 
 
 ![The VaporDeck gallery with a CD dial, equalizer and pool slider](gallery/title.jpg)
 
+## Contents
+
+- [Component catalog](#whats-on-the-deck)
+- [Quick start](#quick-start)
+- [How the controls work together](#how-the-controls-work-together)
+- [Develop and verify](#develop-and-verify)
+- [Documentation](#documentation)
+
 ## What’s on the deck?
 
 | Component | Custom element | Interaction |
@@ -42,6 +50,20 @@ Copy [`toggle/toggle.js`](toggle/toggle.js) beside your HTML file. No package ma
 
 Each component’s guide lists the events, attributes, keys, and dimensions it supports. See [installation](docs/INSTALLATION.md) for the gallery and jukebox setups.
 
+## How the controls work together
+
+![Signal route panel showing input, spring, state, visual event and optional audio](docs/assets/signal-route.svg)
+
+Use one component when all you need is a control. Load the jukebox and equalizer together when the EQ is meant to affect music from the deck. The controls share one runtime on the page, but the host still decides what a changed value means and where it's saved. Don't use sound, a rendered sparkle or a spring rebound as the only indication that a setting changed.
+
+| Want to use | Try first | Useful evidence |
+| --- | --- | --- |
+| A control in another app | [Standalone toggle](toggle/README.md) | The host receives a meaningful state change even in silent mode. |
+| An integrated playback demo | [CD dial](cd-dial/README.md) and [equalizer](eq/README.md) | The picked track and playback state are clear before adding optional music files. |
+| The original desktop | [Full gallery](https://brajesh31-dev.github.io/vapordeck-ui/gallery/) | Touch/keyboard and window-scale interactions still work after deployment. |
+
+Read [Architecture](docs/ARCHITECTURE.md) for runtime ownership and [Audio](docs/AUDIO.md) for interpreting sound and network behavior.
+
 ## Develop and verify
 
 Use Node.js 24.2 or newer, Python 3, and Chrome or Chromium. Start a local server from the repository root:
@@ -63,7 +85,8 @@ Set `CHROME` if the browser executable is not on PATH. Edit [`core.js`](core.js)
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md): shared clock, sound, and generated standalone scripts.
-- [Accessibility and compatibility](docs/ACCESSIBILITY.md): keyboard, motion, graphics, and verification limits.
+- [Accessibility](docs/ACCESSIBILITY.md) and [compatibility](docs/COMPATIBILITY.md): keyboard, motion, graphics, and verification limits.
+- [Testing](docs/TESTING.md), [privacy](docs/PRIVACY.md), and [checklist mapping](docs/PROJECT-CHECKLIST.md).
 - [Releases](docs/RELEASE.md): what is live and what still needs verification.
 - [Asset notices](NOTICE.md): embedded fonts, artwork, and optional audio.
 - [Making of](making-of/README.md) and [agent skill](skills/vapordeck-ui/SKILL.md): design notes and the component workflow.
