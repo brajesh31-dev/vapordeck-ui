@@ -1,0 +1,17 @@
+name: Component or gallery bug
+description: Report a reproducible input, rendering, audio, or integration problem
+title: "Bug: "
+body:
+  - type: input
+    id: route
+    attributes:
+      label: Component name, URL, and version
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Steps, expected result, and actual result
+      description: Include browser, input method, and audio/motion state if relevant. Share only media you are authorized to distribute.
+    validations:
+      required: true
