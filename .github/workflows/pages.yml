@@ -28,6 +28,7 @@ jobs:
         run: |
           node tools/build.mjs --check
           node tools/docs.mjs --check
+          node tools/check-docs.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
